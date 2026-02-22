@@ -1,0 +1,11 @@
+{
+  "name": "concours-c",
+  "version": "1.0.0",
+  "description": "Site de révisions - Concours Commun Externe Adjoint Administratif Principal 2e Classe",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "private": true
+}

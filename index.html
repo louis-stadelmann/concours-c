@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concours Commun Externe - Adjoint Administratif Principal 2e Classe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>Concours Commun Externe</h2>
+      <p>Adj. Admin. Principal 2e Classe</p>
+    </div>
+    <div class="progress-text" id="globalProgressText">Progression : 0%</div>
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="globalProgress"></div>
+    </div>
+    <nav id="sidebarNav"></nav>
+  </aside>
+  <main class="main" id="mainContent"></main>
+  <div class="exam-timer" id="examTimer" style="display:none">
+    <span id="timerDisplay">00:00</span>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="data/francais.js"></script>
+  <script src="data/mathematiques.js"></script>
+  <script src="data/logique.js"></script>
+  <script src="data/institutions.js"></script>
+  <script src="data/bureautique.js"></script>
+  <script>initApp();</script>
+</body>
+</html>
