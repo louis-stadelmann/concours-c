@@ -27,6 +27,26 @@ function saveProgress(key, score, total) {
   updateProgressUI();
 }
 
+// ============ DRAFTS (localStorage) ============
+function getDrafts() {
+  try { return JSON.parse(localStorage.getItem('concours_drafts') || '{}'); }
+  catch (e) { return {}; }
+}
+
+function saveDraft(key, answers) {
+  const d = getDrafts();
+  d[key] = Object.assign({}, answers);
+  localStorage.setItem('concours_drafts', JSON.stringify(d));
+  updateProgressUI();
+}
+
+function clearDraft(key) {
+  const d = getDrafts();
+  delete d[key];
+  localStorage.setItem('concours_drafts', JSON.stringify(d));
+  updateProgressUI();
+}
+
 function updateProgressUI() {
   const p = getProgress();
   let totalSections = 0, completedSections = 0;
@@ -62,6 +82,7 @@ function updateProgressUI() {
 // ============ SIDEBAR ============
 function renderSidebar() {
   const p = getProgress();
+  const drafts = getDrafts();
   let h = '';
   h += '<div class="nav-section"><div class="nav-item' + (state.currentView === 'home' ? ' active' : '') + '" onclick="goHome()">Accueil</div></div>';
   h += '<div class="nav-section"><div class="nav-item" onclick="startExam()">Examen Blanc</div></div>';
@@ -77,9 +98,11 @@ function renderSidebar() {
     Object.keys(s.subs).forEach(subk => {
       const sub = s.subs[subk];
       const isActive = state.currentSection === sk && state.currentSub === subk;
-      const isDone = p[sk + '_' + subk];
+      const key = sk + '_' + subk;
+      const isDone = p[key];
+      const inProgress = !isDone && drafts[key] && Object.keys(drafts[key]).some(k => !k.startsWith('s'));
       h += '<div class="nav-item' + (isActive ? ' active' : '') + '" onclick="goTo(\'' + sk + '\',\'' + subk + '\')">';
-      h += '<span class="done-dot' + (isDone ? ' completed' : '') + '" data-key="' + sk + '_' + subk + '"></span>';
+      h += '<span class="done-dot' + (isDone ? ' completed' : (inProgress ? ' in-progress' : '')) + '" data-key="' + key + '"></span>';
       h += sub.title;
       h += '</div>';
     });
@@ -115,7 +138,7 @@ function goTo(sec, sub) {
   state.currentSection = sec;
   state.currentSub = sub;
   state.currentTab = 'course';
-  state.answers = {};
+  state.answers = getDrafts()[sec + '_' + sub] || {};
   state.examMode = false;
   state.examQuestions = null;
   stopExamTimer();
@@ -213,7 +236,12 @@ function renderSection(el) {
 
 function switchTab(tab) {
   state.currentTab = tab;
-  state.answers = {};
+  if (tab === 'quiz') {
+    const key = state.currentSection + '_' + state.currentSub;
+    state.answers = getDrafts()[key] || {};
+  } else {
+    state.answers = {};
+  }
   renderMain();
   window.scrollTo(0, 0);
 }
@@ -221,6 +249,12 @@ function switchTab(tab) {
 // ============ QUIZ ENGINE ============
 function renderQuiz(questions, progressKey) {
   let h = '<div class="quiz-container">';
+  const hasAnswers = Object.keys(state.answers).some(k => !k.startsWith('s'));
+  if (hasAnswers) {
+    h += '<div style="text-align:right;margin-bottom:12px">';
+    h += '<button class="btn btn-outline btn-sm" onclick="resetQuiz(\'' + progressKey + '\')">' + "R\u00e9initialiser" + '</button>';
+    h += '</div>';
+  }
   questions.forEach((q, i) => {
     const answered = state.answers[i] !== undefined;
     const isCorrect = answered && state.answers[i] === q.answer;
@@ -263,7 +297,10 @@ function renderQuiz(questions, progressKey) {
     h += '<button class="btn btn-primary" onclick="retryQuiz()">Recommencer</button>';
     h += '<button class="btn btn-outline" onclick="switchTab(\'course\')">Revoir le cours</button>';
     h += '</div>';
-    if (!state.examMode) saveProgress(progressKey, correct, questions.length);
+    if (!state.examMode) {
+      saveProgress(progressKey, correct, questions.length);
+      clearDraft(progressKey);
+    }
   }
 
   h += '</div>';
@@ -273,11 +310,16 @@ function renderQuiz(questions, progressKey) {
 function selOpt(qi, oi) {
   if (state.answers[qi] !== undefined) return;
   state.answers['s' + qi] = oi;
+  if (!state.examMode) {
+    saveDraft(state.currentSection + '_' + state.currentSub, state.answers);
+  }
   renderMain();
 }
 
 function valAns(qi, pk) {
   state.answers[qi] = state.answers['s' + qi];
+  delete state.answers['s' + qi];
+  if (!state.examMode) saveDraft(pk, state.answers);
   renderMain();
   setTimeout(() => {
     const cards = document.querySelectorAll('.question-card');
@@ -286,7 +328,20 @@ function valAns(qi, pk) {
 }
 
 function retryQuiz() {
+  const key = state.currentSection + '_' + state.currentSub;
   state.answers = {};
+  clearDraft(key);
+  renderMain();
+  window.scrollTo(0, 0);
+}
+
+function resetQuiz(key) {
+  state.answers = {};
+  clearDraft(key);
+  const p = getProgress();
+  delete p[key];
+  localStorage.setItem('concours_progress', JSON.stringify(p));
+  updateProgressUI();
   renderMain();
   window.scrollTo(0, 0);
 }
