@@ -460,6 +460,72 @@ DATA.bureautique = {
           ],
           answer: 1,
           explanation: "La lettre en <strong>forme administrative</strong> (entre services) n'utilise ni formule d'appel ni formule de politesse. Elle se distingue de la lettre en forme personnelle (destinée à un interlocuteur extérieur)."
+        },
+        {
+          q: "Qu'est-ce qu'une note de service ?",
+          options: [
+            "Un document adressé à un usager extérieur",
+            "Un document interne par lequel un supérieur donne des instructions à ses agents",
+            "Un résumé d'une réunion",
+            "Un formulaire de demande de congé"
+          ],
+          answer: 1,
+          explanation: "La <strong>note de service</strong> est un document interne descendant : un supérieur hiérarchique y transmet des consignes, des informations ou des directives à ses subordonnés."
+        },
+        {
+          q: "Qu'est-ce qu'un compte rendu ?",
+          options: [
+            "Un document qui ordonne une action",
+            "Un document qui relate fidèlement les faits ou les propos tenus lors d'une réunion",
+            "Un document budgétaire",
+            "Un document juridique obligatoire"
+          ],
+          answer: 1,
+          explanation: "Le <strong>compte rendu</strong> relate de manière fidèle et objective le déroulement d'une réunion, d'un événement ou d'une activité. Il peut être exhaustif (intégral) ou synthétique."
+        },
+        {
+          q: "Qu'est-ce qu'un bordereau d'envoi ?",
+          options: [
+            "Un document accompagnant l'envoi de pièces entre services pour en attester la transmission",
+            "Une enveloppe spéciale pour le courrier recommandé",
+            "Un formulaire de demande de fournitures",
+            "Un récépissé de livraison externe"
+          ],
+          answer: 0,
+          explanation: "Le <strong>bordereau d'envoi</strong> accompagne la transmission de documents entre services. Il liste les pièces transmises et constitue une preuve de l'envoi."
+        },
+        {
+          q: "Qu'est-ce qu'un procès-verbal ?",
+          options: [
+            "Un document qui résume les décisions prises lors d'une réunion de manière officielle",
+            "Un document rédigé uniquement par la police",
+            "Un courrier adressé au tribunal",
+            "Un formulaire de plainte"
+          ],
+          answer: 0,
+          explanation: "Le <strong>procès-verbal (PV)</strong> est un document officiel qui consigne les débats et les décisions d'une assemblée, d'un conseil ou d'une commission. Il a une valeur juridique."
+        },
+        {
+          q: "Qu'est-ce qu'une circulaire ?",
+          options: [
+            "Un document confidentiel réservé à un seul agent",
+            "Un document d'information ou d'instruction adressé par une autorité à l'ensemble de ses services",
+            "Un document comptable",
+            "Un formulaire de demande de mutation"
+          ],
+          answer: 1,
+          explanation: "La <strong>circulaire</strong> est un texte adressé par une autorité supérieure (ministre, recteur, préfet) à l'ensemble des services pour interpréter un texte ou donner des instructions générales."
+        },
+        {
+          q: "Dans quel ordre logique classe-t-on les pièces d'un dossier administratif ?",
+          options: [
+            "Par ordre de taille des documents",
+            "Par ordre chronologique, de la pièce la plus ancienne à la plus récente",
+            "Par ordre alphabétique du nom de l'expéditeur",
+            "Par couleur de papier"
+          ],
+          answer: 1,
+          explanation: "Les pièces d'un dossier administratif sont généralement classées par <strong>ordre chronologique</strong> (de la plus ancienne à la plus récente), ce qui permet de suivre l'évolution du dossier dans le temps."
         }
       ]
     }

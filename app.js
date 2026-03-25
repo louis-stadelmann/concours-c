@@ -348,7 +348,7 @@ function resetQuiz(key) {
 
 // ============ EXAM MODE ============
 function startExam() {
-  if (!confirm('Lancer un examen blanc ?\n\nComme au vrai concours, vous aurez 2 épreuves :\n• Épreuve 1 : Compréhension de texte (8 questions)\n• Épreuve 2 : Français + Mathématiques (46 questions)\n\nDurée totale : 3h (1h30 par épreuve)')) return;
+  if (!confirm('Lancer un examen blanc ?\n\nComme au vrai concours, vous aurez 2 épreuves :\n• Épreuve 1 : Compréhension de texte (10 questions)\n• Épreuve 2 : Français + Mathématiques (46 questions)\n\nDurée totale : 3h (1h30 par épreuve)')) return;
   state.examMode = true;
   state.currentView = 'exam';
   state.answers = {};
@@ -401,25 +401,30 @@ function renderExam(el) {
       if (q) q.forEach(x => comprehension.push(x));
     }
     shuffle(comprehension);
-    const epreuve1 = comprehension.slice(0, Math.min(8, comprehension.length));
+    const epreuve1 = comprehension.slice(0, Math.min(10, comprehension.length));
 
-    // Épreuve 2 : Français (hors compréhension) + Mathématiques
-    let exercices = [];
+    // Épreuve 2 : Français (hors compréhension) + Mathématiques — tirage proportionnel
+    let francaisPool = [];
     if (DATA.francais) {
       Object.keys(DATA.francais.subs).forEach(sub => {
         if (sub === 'comprehension') return;
         const q = DATA.francais.subs[sub].quiz;
-        if (q) q.forEach(x => exercices.push(x));
+        if (q) q.forEach(x => francaisPool.push(x));
       });
     }
+    let mathPool = [];
     if (DATA.mathematiques) {
       Object.keys(DATA.mathematiques.subs).forEach(sub => {
         const q = DATA.mathematiques.subs[sub].quiz;
-        if (q) q.forEach(x => exercices.push(x));
+        if (q) q.forEach(x => mathPool.push(x));
       });
     }
-    shuffle(exercices);
-    const epreuve2 = exercices.slice(0, Math.min(46, exercices.length));
+    shuffle(francaisPool);
+    shuffle(mathPool);
+    const frQ = francaisPool.slice(0, Math.min(20, francaisPool.length));
+    const maQ = mathPool.slice(0, Math.min(26, mathPool.length));
+    const epreuve2 = frQ.concat(maQ);
+    shuffle(epreuve2);
 
     state.examQuestions = { epreuve1, epreuve2 };
   }
